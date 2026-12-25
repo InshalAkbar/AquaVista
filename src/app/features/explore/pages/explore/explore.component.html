@@ -1,0 +1,338 @@
+
+<section class="explore-page">
+
+  <!-- HERO -->
+  <section class="explore-hero">
+    <div class="explore-hero-content">
+      <span class="explore-eyebrow">
+        EXPLORE THE BLUE PLANET
+      </span>
+
+      <h1>
+        Discover <span>Paradise</span>
+      </h1>
+
+      <p>
+        From crystal-clear lagoons to breathtaking coral reefs,
+        discover the world's most extraordinary ocean destinations.
+      </p>
+
+      <button
+        type="button"
+        class="explore-hero-btn"
+        (click)="scrollToDestinations()"
+      >
+        Explore Destinations
+        <span>↘</span>
+      </button>
+    </div>
+
+    <figure class="hero-photo">
+      <img src="images/maldives.jpg" alt="Turquoise water in the Maldives">
+      <figcaption>The Maldives</figcaption>
+    </figure>
+  </section>
+
+  <!-- INTRO -->
+  <section class="explore-intro">
+    <span class="section-eyebrow">BEYOND THE HORIZON</span>
+
+    <h2>
+      The ocean is full of
+      <span>wonders.</span>
+    </h2>
+
+    <p>
+      Discover remarkable destinations, explore hidden underwater
+      worlds and experience the beauty of our blue planet.
+    </p>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section
+    class="destinations-section"
+    id="destinations"
+  >
+    <div class="destinations-container">
+
+      <div class="destinations-heading">
+        <div class="section-eyebrow">
+          <span></span>
+          FIND YOUR NEXT ADVENTURE
+        </div>
+
+        <h2>
+          Explore Ocean
+          <span>Destinations</span>
+        </h2>
+
+        <p>
+          Choose a destination and discover what makes it extraordinary.
+        </p>
+      </div>
+
+      <!-- SEARCH AND FILTERS -->
+      <div class="destination-toolbar">
+
+        <div class="destination-search">
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="search"
+            placeholder="Search destinations..."
+            [value]="searchTerm"
+            (input)="onSearch($event)"
+            aria-label="Search destinations"
+          />
+
+          @if (searchTerm) {
+            <button
+              type="button"
+              class="clear-search"
+              aria-label="Clear search"
+              (click)="clearFilters()"
+            >
+              ×
+            </button>
+          }
+        </div>
+
+        <div class="destination-filters">
+          @for (category of categories; track category) {
+            <button
+              type="button"
+              class="filter-btn"
+              [class.active]="activeCategory === category"
+              (click)="setCategory(category)"
+            >
+              {{ category }}
+            </button>
+          }
+        </div>
+
+      </div>
+
+      <!-- DESTINATION CARDS -->
+      <div class="destinations-grid">
+
+        @for (
+          destination of filteredDestinations;
+          track destination.number
+        ) {
+
+          <article class="destination-card">
+
+            <div class="destination-image">
+
+              <img
+                [src]="destination.image"
+                [alt]="destination.name"
+                loading="lazy"
+              />
+
+              <div class="destination-overlay"></div>
+
+              <span class="destination-number">
+                {{ destination.number }}
+              </span>
+
+              <span class="destination-tag">
+                {{ destination.tag }}
+              </span>
+
+              <div class="destination-content">
+
+                <span class="destination-country">
+                  {{ destination.country }}
+                </span>
+
+                <h3>{{ destination.name }}</h3>
+
+                <p>{{ destination.description }}</p>
+
+                <button
+                  type="button"
+                  class="destination-link"
+                  (click)="openDestination(destination)"
+                >
+                  Explore Destination
+                  <span>↗</span>
+                </button>
+
+              </div>
+
+              <button
+                type="button"
+                class="destination-gallery-btn"
+                [attr.aria-label]="'View ' + destination.name + ' gallery'"
+                (click)="openDestination(destination)"
+              >
+                <span>View Gallery</span>
+                <span>＋</span>
+              </button>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+      <!-- EMPTY STATE -->
+      @if (filteredDestinations.length === 0) {
+
+        <div class="destination-empty">
+
+          <span class="empty-icon">⌕</span>
+
+          <h3>No destinations found</h3>
+
+          <p>
+            We couldn't find any destinations matching your search.
+            Try another name or category.
+          </p>
+
+          <button
+            type="button"
+            class="clear-filters-btn"
+            (click)="clearFilters()"
+          >
+            Clear Filters
+            <span>↗</span>
+          </button>
+
+        </div>
+
+      }
+
+      <div class="destinations-footer">
+        <span>DISCOVER THE UNKNOWN</span>
+        <div class="footer-line"></div>
+        <span>EXPLORE MORE. EXPERIENCE MORE.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DESTINATION GALLERY MODAL -->
+  @if (selectedDestination; as destination) {
+
+    <div
+      class="gallery-modal"
+      (click)="closeDestination()"
+    >
+
+      <div
+        class="gallery-modal-content"
+        (click)="$event.stopPropagation()"
+      >
+
+        <button
+          type="button"
+          class="gallery-close"
+          aria-label="Close gallery"
+          (click)="closeDestination()"
+        >
+          ×
+        </button>
+
+        <div class="gallery-main-image">
+
+          <img
+            [src]="currentGalleryImage"
+            [alt]="destination.name"
+          />
+
+          <button
+            type="button"
+            class="gallery-arrow gallery-previous"
+            aria-label="Previous image"
+            (click)="previousImage()"
+          >
+            ‹
+          </button>
+
+          <button
+            type="button"
+            class="gallery-arrow gallery-next"
+            aria-label="Next image"
+            (click)="nextImage()"
+          >
+            ›
+          </button>
+
+          <span class="gallery-counter">
+            {{ selectedImageIndex + 1 }} /
+            {{ destination.gallery.length }}
+          </span>
+
+        </div>
+
+        <div class="gallery-details">
+
+          <span class="gallery-country">
+            {{ destination.country }}
+          </span>
+
+          <h2>{{ destination.name }}</h2>
+
+          <p>{{ destination.description }}</p>
+
+          <div class="gallery-experience">
+            <span>EXPERIENCE</span>
+            <strong>{{ destination.experience }}</strong>
+          </div>
+
+          <div class="gallery-thumbnails">
+
+            @for (
+              image of destination.gallery;
+              track image;
+              let i = $index
+            ) {
+
+              <button
+                type="button"
+                class="gallery-thumbnail"
+                [class.active]="selectedImageIndex === i"
+                [attr.aria-label]="'View image ' + (i + 1)"
+                (click)="selectImage(i)"
+              >
+                <img
+                  [src]="image"
+                  [alt]="destination.name + ' gallery image ' + (i + 1)"
+                />
+              </button>
+
+            }
+
+          </div>
+
+          <div class="gallery-navigation">
+
+            <button
+              type="button"
+              (click)="navigateDestination(-1)"
+            >
+              ← Previous Destination
+            </button>
+
+            <button
+              type="button"
+              (click)="navigateDestination(1)"
+            >
+              Next Destination →
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>

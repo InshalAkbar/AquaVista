@@ -1,0 +1,157 @@
+
+<section class="destinations-section" id="destinations">
+
+  <div class="destinations-container">
+
+    <!-- SECTION HEADING -->
+
+    <div class="destinations-heading">
+
+      <div class="section-eyebrow">
+        <span></span>
+        EXPLORE THE BLUE PLANET
+      </div>
+
+      <h2>
+        Extraordinary <span>Destinations</span>
+      </h2>
+
+      <p>
+        Journey across the world's most beautiful underwater
+        destinations and discover places beyond imagination.
+      </p>
+
+    </div>
+
+    <!-- DESTINATION GRID -->
+
+    <div class="destinations-grid">
+
+      @for (destination of destinations; track destination.number) {
+
+        <article class="destination-card">
+
+          <div class="destination-image">
+
+            <img
+              [src]="destination.image"
+              [alt]="destination.name"
+              loading="lazy"
+            >
+
+            <div class="destination-overlay"></div>
+
+            <span class="destination-number">
+              {{ destination.number }}
+            </span>
+
+            <span class="destination-tag">
+              {{ destination.tag }}
+            </span>
+
+            <div class="destination-depth">
+              <span class="depth-icon">↕</span>
+              {{ destination.depth }}
+            </div>
+
+            <button
+              type="button"
+              class="destination-arrow"
+              [attr.aria-label]="'Explore ' + destination.name"
+              (click)="exploreDestination(destination)"
+            >
+              ↗
+            </button>
+
+            <div class="destination-content">
+
+              <span class="destination-country">
+                {{ destination.country }}
+              </span>
+
+              <h3>{{ destination.name }}</h3>
+
+              <p>{{ destination.description }}</p>
+
+              <button
+                type="button"
+                class="destination-link"
+                (click)="exploreDestination(destination)"
+              >
+                Explore Destination
+                <span>→</span>
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    <!-- BOTTOM TEXT -->
+
+    <div class="destinations-footer">
+
+      <span>04 UNIQUE DESTINATIONS</span>
+
+      <div class="footer-line"></div>
+
+      <span>DISCOVER WHAT LIES BENEATH</span>
+
+    </div>
+
+  </div>
+
+  <!-- DESTINATION DETAILS MODAL -->
+
+  @if (selectedDestination; as destination) {
+
+    <div
+      class="destination-modal"
+      (click)="closeDestination()"
+    >
+
+      <div
+        class="modal-content"
+        (click)="$event.stopPropagation()"
+      >
+
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Close details"
+          (click)="closeDestination()"
+        >
+          ×
+        </button>
+
+        <img
+          [src]="destination.image"
+          [alt]="destination.name"
+        >
+
+        <div class="modal-info">
+
+          <span>{{ destination.country }}</span>
+
+          <h3>{{ destination.name }}</h3>
+
+          <p>{{ destination.description }}</p>
+
+          <div class="modal-depth">
+            Diving depth: {{ destination.depth }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>

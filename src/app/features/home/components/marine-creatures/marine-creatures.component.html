@@ -1,0 +1,127 @@
+
+<section class="creatures-section" id="creatures">
+
+  <div class="creatures-container">
+
+    <!-- Section Heading -->
+    <div class="creatures-heading">
+
+      <span class="section-eyebrow">
+        <span></span>
+        LIFE BENEATH THE WAVES
+      </span>
+
+      <h2>
+        Meet The <span>Marine Life</span>
+      </h2>
+
+      <p>
+        Discover extraordinary creatures and explore
+        the incredible diversity of our oceans.
+      </p>
+
+    </div>
+
+    <!-- Categories -->
+    <div class="category-list">
+
+      @for (category of categories; track category) {
+
+        <button
+          type="button"
+          class="category-btn"
+          [class.active]="activeCategory === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+
+      }
+
+    </div>
+
+    <!-- Creature Grid -->
+    <div class="creatures-grid">
+
+      @for (creature of filteredCreatures; track creature.number) {
+
+        <article class="creature-card">
+
+          <div class="creature-image">
+
+            <img
+              [src]="creature.image"
+              [alt]="creature.name"
+              loading="lazy"
+            >
+
+            <span class="creature-number">
+              {{ creature.number }}
+            </span>
+
+            <span class="image-shade"></span>
+
+            <button
+              class="creature-arrow"
+              type="button"
+              [attr.aria-label]="'Explore ' + creature.name"
+              (click)="exploreCreature(creature)"
+            >
+              ↗
+            </button>
+
+          </div>
+
+          <div class="creature-info">
+
+            <div>
+              <span class="creature-category">
+                {{ creature.category }}
+              </span>
+
+              <h3>{{ creature.name }}</h3>
+
+              <p class="scientific-name">
+                {{ creature.scientificName }}
+              </p>
+
+              <p class="creature-description">
+                {{ creature.description }}
+              </p>
+            </div>
+
+            <button
+              class="discover-link"
+              type="button"
+              (click)="exploreCreature(creature)"
+            >
+              Discover More
+              <span>→</span>
+            </button>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    <!-- Bottom Link -->
+    <div class="creatures-footer">
+
+      <span>
+        SHOWING {{ filteredCreatures.length }} CREATURES
+      </span>
+
+      <div class="footer-line"></div>
+
+      <span class="footer-caption">
+        THE OCEAN IS FULL OF WONDERS
+      </span>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,104 @@
+
+<section class="explore-section" id="explore">
+
+  <div class="explore-container">
+
+    <!-- Left Content -->
+    <div class="explore-content">
+
+      <div class="section-label">
+        <span class="label-line"></span>
+        EXPLORE
+      </div>
+
+      <h2 class="explore-title">
+        Dive Deeper
+        <br>
+        Into the <span>Ocean</span>
+      </h2>
+
+      <p class="explore-description">
+        Discover breathtaking underwater worlds,
+        from vibrant coral reefs to ancient sunken cities.
+        Explore the mysteries hidden beneath the waves.
+      </p>
+
+      <!-- Statistics -->
+      <div class="explore-stats">
+
+        @for (stat of exploreStats; track stat.label) {
+          <div class="stat-item">
+
+            <div class="stat-icon">
+              @if (stat.label === 'Ocean Regions') {
+                <span>⌁</span>
+              } @else {
+                <span>✦</span>
+              }
+            </div>
+
+            <div class="stat-info">
+              <h3>{{ stat.number }} {{ stat.label }}</h3>
+              <p>{{ stat.description }}</p>
+            </div>
+
+          </div>
+        }
+
+      </div>
+
+      <button
+        class="explore-button"
+        type="button"
+        (click)="exploreMore()"
+      >
+        Start Exploring
+        <span>↗</span>
+      </button>
+
+    </div>
+
+    <!-- Right Visual -->
+    <div class="explore-visual">
+
+      <div class="visual-glow"></div>
+
+      <div class="ocean-image">
+        <div class="image-overlay"></div>
+
+        <div class="image-caption">
+          <span class="caption-dot"></span>
+          DISCOVER THE UNKNOWN
+        </div>
+      </div>
+
+      <!-- Floating Card -->
+      <div class="reef-card">
+
+        <div class="reef-thumbnail">
+          <span>✦</span>
+        </div>
+
+        <div class="reef-info">
+          <h3>Explore the Coral Reefs</h3>
+          <p>A colorful paradise beneath the waves.</p>
+        </div>
+
+        <button
+          type="button"
+          class="reef-button"
+          aria-label="Explore coral reefs"
+          (click)="exploreMore()"
+        >
+          →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="explore-bottom-glow"></div>
+
+</section>

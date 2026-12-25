@@ -1,0 +1,267 @@
+
+<main class="creatures-page">
+
+  <!-- HERO SECTION -->
+  <section class="creatures-hero">
+
+    <div class="creatures-hero-image"></div>
+    <div class="creatures-hero-overlay"></div>
+
+    <div class="creatures-hero-content">
+
+      <div class="section-eyebrow">
+        <span></span>
+        LIFE BENEATH THE WAVES
+      </div>
+
+      <h1>
+        MEET THE
+        <span>EXTRAORDINARY.</span>
+      </h1>
+
+      <p>
+        From the smallest reef inhabitants to the giants
+        of the deep, discover the incredible creatures
+        that call our oceans home.
+      </p>
+
+      <button
+        type="button"
+        class="hero-explore-btn"
+        (click)="scrollToCreatures()">
+
+        DISCOVER MARINE LIFE
+        <span>↓</span>
+
+      </button>
+
+    </div>
+
+    <div class="hero-caption">
+      <span>THE LIVING OCEAN</span>
+      <span>01 — MARINE LIFE COLLECTION</span>
+    </div>
+
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="creatures-intro">
+
+    <div class="intro-label">
+      <span class="section-eyebrow">
+        <span></span>
+        A WORLD FULL OF LIFE
+      </span>
+
+      <span class="intro-index">DISCOVER / 001</span>
+    </div>
+
+    <div class="intro-content">
+
+      <h2>
+        Every creature
+        <span>has a story.</span>
+      </h2>
+
+      <p>
+        Beneath the ocean surface exists an extraordinary
+        world of diversity. Explore remarkable marine
+        species, learn about their habitats and discover
+        what makes each one unique.
+      </p>
+
+    </div>
+
+    <div class="intro-bottom">
+      <span>EXPLORE THE SPECIES</span>
+      <span>SCROLL TO DISCOVER ↓</span>
+    </div>
+
+  </section>
+
+  <!-- CREATURE COLLECTION -->
+  <section class="creature-collection" id="creature-grid">
+
+    <div class="collection-heading">
+
+      <div>
+        <span class="section-eyebrow">
+          <span></span>
+          THE OCEAN COLLECTION
+        </span>
+
+        <h2>
+          Meet the <span>residents.</span>
+        </h2>
+      </div>
+
+      <p>
+        Choose a category or search for a creature
+        to begin exploring.
+      </p>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="collection-controls">
+
+      <div class="category-filters">
+
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="activeCategory === category"
+            (click)="selectCategory(category)">
+
+            {{ category }}
+
+          </button>
+        }
+
+      </div>
+
+      <div class="creature-search">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="search"
+          placeholder="Search marine life..."
+          aria-label="Search marine creatures"
+          [value]="searchTerm"
+          (input)="onSearch($event)"
+        >
+
+        @if (searchTerm) {
+          <button
+            type="button"
+            class="clear-search"
+            (click)="clearSearch()"
+            aria-label="Clear search">
+            ×
+          </button>
+        }
+
+      </div>
+
+    </div>
+
+    <!-- RESULTS COUNT -->
+    <div class="results-line">
+      <span>SHOWING {{ filteredCreatures.length }} CREATURES</span>
+      <span>OCEAN LIFE / AQUAVISTA</span>
+    </div>
+
+    <!-- CREATURE CARDS -->
+    <div class="creatures-grid">
+
+      @for (creature of filteredCreatures; track creature.number) {
+
+        <article class="creature-card">
+
+          <div class="creature-image">
+
+            <img
+              [src]="creature.image"
+              [alt]="creature.name"
+              loading="lazy"
+            >
+
+            <div class="image-overlay"></div>
+
+            <span class="creature-number">
+              {{ creature.number }}
+            </span>
+
+            <span class="creature-category-tag">
+              {{ creature.category }}
+            </span>
+
+            <span class="image-discover">
+              AQUAVISTA SPECIES
+            </span>
+
+          </div>
+
+          <div class="creature-details">
+
+            <div class="scientific-name">
+              {{ creature.scientificName }}
+            </div>
+
+            <h3>{{ creature.name }}</h3>
+
+            <p class="creature-description">
+              {{ creature.description }}
+            </p>
+
+            <div class="creature-habitat">
+              <span>HABITAT</span>
+              <span>{{ creature.habitat }}</span>
+            </div>
+
+            <div class="creature-card-bottom">
+              <span>MARINE LIFE</span>
+              <span class="card-arrow">↗</span>
+            </div>
+
+          </div>
+
+        </article>
+
+      } @empty {
+
+        <div class="empty-state">
+          <span>✧</span>
+          <h3>No creatures found</h3>
+          <p>Try another name or select a different category.</p>
+
+          <button
+            type="button"
+            (click)="clearSearch(); selectCategory('All')">
+
+            CLEAR FILTERS
+
+          </button>
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- CLOSING SECTION -->
+  <section class="creatures-closing">
+
+    <div class="closing-image"></div>
+    <div class="closing-overlay"></div>
+
+    <div class="closing-content">
+
+      <span class="section-eyebrow">
+        PROTECT WHAT MAKES OUR OCEAN ALIVE
+      </span>
+
+      <h2>
+        Their world.
+        <span>Our responsibility.</span>
+      </h2>
+
+      <p>
+        Every marine creature plays a part in the
+        delicate balance of ocean life. Let's keep
+        their world thriving for generations to come.
+      </p>
+
+      <a href="./#conservation" class="closing-link">
+        DISCOVER OCEAN CONSERVATION
+        <span>↗</span>
+      </a>
+
+    </div>
+
+  </section>
+
+</main>

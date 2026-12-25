@@ -1,0 +1,171 @@
+
+<section class="conservation-section" id="conservation">
+
+  <!-- HERO IMAGE AREA -->
+
+  <div class="conservation-hero">
+
+    <img
+      class="conservation-background"
+      src="images/ocean-conservation.jpg"
+      alt="Ocean conservation diver swimming underwater"
+      loading="lazy"
+    >
+
+    <div class="conservation-overlay"></div>
+
+    <div class="conservation-content">
+
+      <span class="section-eyebrow">
+        <span></span>
+        OUR PLANET, OUR RESPONSIBILITY
+      </span>
+
+      <h2>
+        Protect The Blue.
+        <span>Preserve The Future.</span>
+      </h2>
+
+      <p>
+        Our oceans are the heart of our planet.
+        Protecting marine ecosystems today means
+        creating a healthier world for tomorrow.
+      </p>
+
+      <button
+        type="button"
+        class="conservation-btn"
+        (click)="toggleMore()"
+      >
+        {{ showMore ? 'Close Information' : 'Why It Matters' }}
+        <span>{{ showMore ? '−' : '↗' }}</span>
+      </button>
+
+    </div>
+
+    <div class="hero-bottom-label">
+      <span>THE FUTURE IS BLUE</span>
+      <span>01 / OCEAN PROTECTION</span>
+    </div>
+
+  </div>
+
+  <!-- STATISTICS -->
+
+  <div class="conservation-container">
+
+    <div class="stats-heading">
+
+      <span class="small-label">THE OCEAN BY NUMBERS</span>
+
+      <h3>
+        A World Worth <span>Protecting</span>
+      </h3>
+
+    </div>
+
+    <div class="stats-grid">
+
+      @for (stat of stats; track stat.label) {
+
+        <div class="stat-card">
+
+          <span class="stat-value">{{ stat.value }}</span>
+
+          <h4>{{ stat.label }}</h4>
+
+          <p>{{ stat.description }}</p>
+
+          <div class="stat-line"></div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- CONSERVATION ACTIONS -->
+
+    <div class="actions-heading">
+
+      <div>
+        <span class="small-label">MAKE A DIFFERENCE</span>
+
+        <h3>
+          Small Actions.
+          <span>Big Impact.</span>
+        </h3>
+      </div>
+
+      <p>
+        Every action counts when it comes to protecting
+        our planet's most valuable ecosystem.
+      </p>
+
+    </div>
+
+    <div class="actions-grid">
+
+      @for (action of conservationActions; track action.number) {
+
+        <article class="action-card">
+
+          <span class="action-number">{{ action.number }}</span>
+
+          <div class="action-icon">
+            @if (action.number === '01') {
+              <span>◈</span>
+            } @else if (action.number === '02') {
+              <span>✧</span>
+            } @else {
+              <span>〰</span>
+            }
+          </div>
+
+          <h4>{{ action.title }}</h4>
+
+          <p>{{ action.description }}</p>
+
+          <div class="action-bottom">
+            <span>OCEAN CARE</span>
+            <span>↗</span>
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    <!-- EXTRA INFORMATION -->
+
+    @if (showMore) {
+
+      <div class="conservation-extra">
+
+        <span class="small-label">WHY OCEAN CONSERVATION MATTERS</span>
+
+        <h3>Healthy Oceans, Healthy Planet.</h3>
+
+        <p>
+          Oceans regulate our climate, support incredible biodiversity
+          and provide essential resources for life on Earth.
+          Protecting them requires reducing pollution, preserving
+          marine habitats and making sustainable choices.
+        </p>
+
+        <button
+          type="button"
+          class="extra-close"
+          (click)="toggleMore()"
+        >
+          Close Information ×
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

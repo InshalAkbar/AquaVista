@@ -1,0 +1,304 @@
+
+<main class="about-page">
+
+  <!-- ABOUT HERO -->
+
+  <section class="about-hero">
+
+    <div class="about-hero-image"></div>
+    <div class="about-hero-overlay"></div>
+
+    <div class="about-hero-content">
+
+      <span class="section-label">
+        <span></span>
+        THE STORY BEHIND AQUAVISTA
+      </span>
+
+      <h1>
+        A DEEPER
+        <span>CONNECTION.</span>
+      </h1>
+
+      <p>
+        More than discovering the ocean.
+        It's about understanding its beauty,
+        celebrating marine life and protecting
+        the world beneath the waves.
+      </p>
+
+      <a routerLink="/explore" class="about-hero-btn">
+        EXPLORE OUR WORLD
+        <span>↗</span>
+      </a>
+
+    </div>
+
+    <div class="hero-bottom">
+      <span>OUR STORY · OUR PURPOSE</span>
+      <span>01 / ABOUT AQUAVISTA</span>
+    </div>
+
+    <div class="hero-side-text">
+      DISCOVER THE BLUE PLANET
+    </div>
+
+  </section>
+
+
+  <!-- INTRODUCTION -->
+
+  <section class="about-introduction">
+
+    <div class="intro-left">
+
+      <span class="section-label">
+        <span></span>
+        WHO WE ARE
+      </span>
+
+      <h2>
+        The ocean is not
+        just a place.
+        <span>It's our world.</span>
+      </h2>
+
+    </div>
+
+    <div class="intro-right">
+
+      <p>
+        AquaVista is an ocean discovery experience created
+        for people who want to explore the extraordinary
+        beauty of our blue planet.
+      </p>
+
+      <p>
+        From breathtaking tropical destinations to fascinating
+        marine creatures, we bring the underwater world closer
+        to everyone through exploration, knowledge and awareness.
+      </p>
+
+      <p>
+        Our vision is simple: inspire people to discover the
+        ocean, appreciate its wonders and understand why
+        protecting it matters.
+      </p>
+
+      <div class="intro-signature">
+        <span></span>
+        <strong>THE AQUAVISTA VISION</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- OCEAN IMAGE FEATURE -->
+
+  <section class="about-feature">
+
+    <div class="feature-image">
+      <img
+        src="images/raja-ampat.jpg"
+        alt="Beautiful tropical ocean islands of Raja Ampat"
+        loading="lazy"
+      >
+
+      <div class="feature-image-caption">
+        <span>01 / THE BEAUTY OF OUR PLANET</span>
+        <span>RAJA AMPAT · INDONESIA</span>
+      </div>
+    </div>
+
+    <div class="feature-content">
+
+      <span class="section-label">
+        <span></span>
+        OUR INSPIRATION
+      </span>
+
+      <h2>
+        There is a whole
+        <span>world beneath</span>
+        the surface.
+      </h2>
+
+      <p>
+        Beneath the ocean's surface lies a world filled
+        with colourful coral reefs, fascinating creatures
+        and extraordinary natural landscapes.
+      </p>
+
+      <p>
+        We believe these wonders deserve to be discovered,
+        appreciated and protected.
+      </p>
+
+      <a routerLink="/creatures" class="text-link">
+        MEET MARINE LIFE
+        <span>↗</span>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- OUR PURPOSE -->
+
+  <section class="purpose-section" id="mission">
+
+    <div class="purpose-heading">
+
+      <span class="section-label">
+        <span></span>
+        WHAT DRIVES US
+      </span>
+
+      <h2>
+        Discover. Appreciate.
+        <span>Protect.</span>
+      </h2>
+
+      <p>
+        Three ideas that define everything AquaVista stands for.
+      </p>
+
+    </div>
+
+    <div class="purpose-grid">
+
+      @for (item of values; track item.number) {
+
+        <article class="purpose-card">
+
+          <div class="purpose-image">
+
+            <img
+              [src]="item.image"
+              [alt]="item.title"
+              loading="lazy"
+            >
+
+            <div class="purpose-image-overlay"></div>
+
+            <span class="purpose-number">
+              {{ item.number }}
+            </span>
+
+            <span class="purpose-icon">
+              {{ item.icon }}
+            </span>
+
+          </div>
+
+          <div class="purpose-content">
+
+            <h3>{{ item.title }}</h3>
+
+            <p>{{ item.description }}</p>
+
+            <span class="purpose-bottom">
+              THE AQUAVISTA WAY
+              <span>↗</span>
+            </span>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- OCEAN FACTS -->
+
+  <section class="about-stats">
+
+    <div class="stats-heading">
+
+      <span class="section-label">
+        <span></span>
+        A WORLD OF WONDERS
+      </span>
+
+      <h2>
+        The blue planet
+        <span>by numbers.</span>
+      </h2>
+
+    </div>
+
+    <div class="stats-grid">
+
+      @for (stat of stats; track stat.label) {
+
+        <div class="stats-card">
+
+          <strong>{{ stat.value }}</strong>
+
+          <h3>{{ stat.label }}</h3>
+
+          <p>{{ stat.description }}</p>
+
+          <span class="stats-line"></span>
+
+        </div>
+
+      }
+
+    </div>
+
+    <p class="stats-note">
+      A reminder of how extraordinary and important our oceans are.
+    </p>
+
+  </section>
+
+
+  <!-- FINAL CTA -->
+
+  <section class="about-cta">
+
+    <div class="cta-image"></div>
+    <div class="cta-overlay"></div>
+
+    <div class="cta-content">
+
+      <span class="section-label">
+        YOUR OCEAN JOURNEY STARTS HERE
+      </span>
+
+      <h2>
+        The ocean is calling.
+        <span>Will you answer?</span>
+      </h2>
+
+      <p>
+        Discover incredible destinations, meet fascinating
+        marine creatures and become part of the AquaVista journey.
+      </p>
+
+      <div class="cta-buttons">
+
+        <a routerLink="/explore" class="cta-primary">
+          EXPLORE DESTINATIONS
+          <span>↗</span>
+        </a>
+
+        <a routerLink="/creatures" class="cta-secondary">
+          DISCOVER MARINE LIFE
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>

@@ -1,0 +1,157 @@
+
+<header class="navbar">
+
+  <div class="navbar-container">
+
+    <!-- LOGO -->
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+
+      <div class="brand-icon">
+        <svg viewBox="0 0 50 50" fill="none">
+          <path d="M5 17C12 17 14 9 22 9C30 9 32 17 40 17"
+            stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          <path d="M5 25C12 25 14 17 22 17C30 17 32 25 40 25"
+            stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          <path d="M5 33C12 33 14 25 22 25C30 25 32 33 40 33"
+            stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <span>AquaVista</span>
+
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-links" [class.open]="isMenuOpen">
+
+      @for (item of navLinks; track item.label) {
+        <a
+          [routerLink]="item.link"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link"
+          (click)="closeMenu()"
+        >
+          {{ item.label }}
+        </a>
+      }
+
+    </nav>
+
+    <!-- RIGHT ACTIONS -->
+    <div class="nav-actions">
+
+      <button
+        class="search-btn"
+        type="button"
+        aria-label="Open search"
+        [attr.aria-expanded]="isSearchOpen"
+        (click)="toggleSearch()"
+      >
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle
+            cx="11"
+            cy="11"
+            r="7"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M16 16L21 21"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <a
+        routerLink="/explore"
+        class="discover-btn"
+        (click)="closeMenu()"
+      >
+        <span>Discover</span>
+        <span class="arrow">↗</span>
+      </a>
+
+      <!-- MOBILE MENU -->
+      <button
+        class="menu-toggle"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-label="Toggle navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- SEARCH PANEL -->
+  @if (isSearchOpen) {
+
+    <div class="navbar-search-panel">
+
+      <form
+        class="navbar-search-form"
+        (submit)="$event.preventDefault(); searchDestination()"
+      >
+
+        <span class="search-panel-icon">⌕</span>
+
+        <input
+          type="search"
+          placeholder="Search ocean destinations..."
+          aria-label="Search ocean destinations"
+          [value]="searchQuery"
+          (input)="searchQuery = $any($event.target).value"
+          autofocus
+        />
+
+        <button type="submit">
+          Search
+        </button>
+
+        <button
+          type="button"
+          class="search-close"
+          aria-label="Close search"
+          (click)="closeSearch()"
+        >
+          ×
+        </button>
+
+      </form>
+
+      <div class="search-suggestions">
+
+        <span>POPULAR DESTINATIONS</span>
+
+        @for (
+          destination of filteredSearchResults;
+          track destination
+        ) {
+          <button
+            type="button"
+            (click)="searchDestination(destination)"
+          >
+            {{ destination }}
+            <span>↗</span>
+          </button>
+        }
+
+        @if (filteredSearchResults.length === 0) {
+          <p>No matching destinations found.</p>
+        }
+
+      </div>
+
+    </div>
+
+  }
+
+</header>

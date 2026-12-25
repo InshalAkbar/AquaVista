@@ -1,0 +1,342 @@
+
+<main class="contact-page">
+
+  <!-- HERO SECTION -->
+
+  <section class="contact-hero">
+
+    <div class="contact-hero-bg"></div>
+    <div class="contact-hero-overlay"></div>
+
+    <div class="contact-hero-content">
+
+      <span class="section-eyebrow">
+        <span></span>
+        WE WOULD LOVE TO HEAR FROM YOU
+      </span>
+
+      <h1>
+        LET'S START
+        <span>A CONVERSATION.</span>
+      </h1>
+
+      <p>
+        Have a question, an idea or simply want to
+        share your love for the ocean? We're just
+        a message away.
+      </p>
+
+      <a href="#contact-details" class="hero-contact-btn">
+        GET IN TOUCH
+        <span>↓</span>
+      </a>
+
+    </div>
+
+    <div class="contact-hero-bottom">
+      <span>AQUAVISTA · CONNECT WITH US</span>
+      <span>01 / CONTACT</span>
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT INFORMATION AND FORM -->
+
+  <section class="contact-main" id="contact-details">
+
+    <div class="contact-heading">
+
+      <span class="section-eyebrow">
+        <span></span>
+        GET IN TOUCH
+      </span>
+
+      <h2>
+        Every great journey
+        <span>starts with a hello.</span>
+      </h2>
+
+      <p>
+        We're always happy to connect with fellow ocean
+        lovers, explorers and curious minds.
+      </p>
+
+    </div>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <div class="contact-layout">
+
+      <div class="contact-information">
+
+        <div class="info-heading">
+
+          <span class="info-label">LET'S CONNECT</span>
+
+          <h3>
+            Find your way
+            <span>to us.</span>
+          </h3>
+
+          <p>
+            Choose the best way to reach us.
+            We'd love to hear what's on your mind.
+          </p>
+
+        </div>
+
+
+        <div class="contact-info-list">
+
+          @for (item of contactDetails; track item.title) {
+
+            <a
+              class="contact-info-card"
+              [href]="item.link"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <div class="info-icon">
+                {{ item.icon }}
+              </div>
+
+              <div class="info-card-content">
+
+                <span>{{ item.title }}</span>
+
+                <h4>{{ item.value }}</h4>
+
+                <p>{{ item.description }}</p>
+
+              </div>
+
+              <span class="info-arrow">↗</span>
+
+            </a>
+
+          }
+
+        </div>
+
+
+        <div class="contact-image">
+
+          <img
+            src="images/maldives.jpg"
+            alt="Beautiful turquoise ocean in Maldives"
+            loading="lazy">
+
+          <div class="contact-image-overlay"></div>
+
+          <div class="contact-image-caption">
+
+            <span>CONNECTED BY THE OCEAN</span>
+
+            <strong>ONE BLUE PLANET. ONE SHARED HOME.</strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CONTACT FORM -->
+
+      <div class="contact-form-wrapper">
+
+        <div class="form-heading">
+
+          <span class="info-label">SEND US A MESSAGE</span>
+
+          <h3>
+            We'd love to
+            <span>hear from you.</span>
+          </h3>
+
+          <p>
+            Fill in the details below and let's start
+            a conversation.
+          </p>
+
+        </div>
+
+
+        <form
+          #contactForm="ngForm"
+          (ngSubmit)="sendMessage(contactForm)"
+          class="contact-form"
+          novalidate>
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="name">YOUR NAME *</label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                [(ngModel)]="formData.name"
+                #name="ngModel"
+                placeholder="Enter your full name"
+                required
+                minlength="2">
+
+              @if (name.invalid && name.touched) {
+                <small class="field-error">
+                  Please enter your name (at least 2 characters).
+                </small>
+              }
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="email">EMAIL ADDRESS *</label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="formData.email"
+                #email="ngModel"
+                placeholder="you@example.com"
+                required
+                email>
+
+              @if (email.invalid && email.touched) {
+                <small class="field-error">
+                  Please enter a valid email address.
+                </small>
+              }
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="subject">SUBJECT *</label>
+
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              [(ngModel)]="formData.subject"
+              #subject="ngModel"
+              placeholder="What would you like to discuss?"
+              required>
+
+            @if (subject.invalid && subject.touched) {
+              <small class="field-error">
+                Please enter a subject.
+              </small>
+            }
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="message">YOUR MESSAGE *</label>
+
+            <textarea
+              id="message"
+              name="message"
+              [(ngModel)]="formData.message"
+              #message="ngModel"
+              rows="6"
+              placeholder="Tell us what's on your mind..."
+              required
+              minlength="10"></textarea>
+
+            @if (message.invalid && message.touched) {
+              <small class="field-error">
+                Please write at least 10 characters.
+              </small>
+            }
+
+          </div>
+
+
+          <button
+            type="submit"
+            class="submit-btn">
+
+            <span>SEND YOUR MESSAGE</span>
+            <span class="submit-arrow">↗</span>
+
+          </button>
+
+
+          @if (submitted) {
+
+            <div class="success-message">
+
+              <span>✓</span>
+
+              Your email application should open with
+              your message ready to send.
+
+              <button
+                type="button"
+                (click)="resetForm(contactForm)">
+                Send another message
+              </button>
+
+            </div>
+
+          }
+
+          <p class="form-note">
+            YOUR MESSAGE MATTERS TO US. THANK YOU FOR CONNECTING.
+          </p>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FINAL CTA -->
+
+  <section class="contact-cta">
+
+    <div class="cta-background"></div>
+    <div class="cta-overlay"></div>
+
+    <div class="cta-content">
+
+      <span class="section-eyebrow">
+        THE OCEAN BRINGS US TOGETHER
+      </span>
+
+      <h2>
+        Stay curious.
+        <span>Stay connected.</span>
+      </h2>
+
+      <p>
+        There is always something new to discover
+        beneath the surface.
+      </p>
+
+      <a href="mailto:hello@aquavista.com" class="cta-button">
+        SAY HELLO
+        <span>↗</span>
+      </a>
+
+    </div>
+
+  </section>
+
+</main>

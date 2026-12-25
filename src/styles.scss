@@ -1,0 +1,139 @@
+
+/* ========================================
+   AQUAVISTA - GLOBAL STYLES
+   Theme: Arctic Crystal
+======================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* 1. CSS Variables */
+
+:root {
+  --color-deep-navy: #071725;
+  --color-deep-blue: #102E45;
+  --color-steel-ocean: #24516C;
+  --color-glacier-blue: #479AC0;
+  --color-ice-cyan: #82DDF5;
+  --color-snow-white: #F0FBFF;
+
+  --color-text-primary: #F0FBFF;
+  --color-text-secondary: #A9C7D6;
+
+  --font-primary: 'Outfit', sans-serif;
+  --font-secondary: 'DM Sans', sans-serif;
+
+  --transition-smooth: 0.4s ease;
+}
+
+/* 2. Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-deep-navy);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-primary);
+  background: var(--color-deep-navy);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+/* 3. Common Elements */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+/* 4. Selection */
+
+::selection {
+  background: var(--color-ice-cyan);
+  color: var(--color-deep-navy);
+}
+
+/* 5. Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-deep-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-glacier-blue);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ice-cyan);
+}
+
+/* 6. Common Container */
+
+.container {
+  width: min(100% - 80px, 1440px);
+  margin-inline: auto;
+}
+
+/* 7. Responsive Container */
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 36px, 1440px);
+  }
+}
+
+/* 8. Video background: transparent layers over the ocean video
+   (raise an alpha value for a darker section) */
+body { background: transparent; }
+
+.creatures-page, .about-page, .contact-page, .explore-page { background: transparent !important; }
+
+.explore-section, .creatures-section, .conservation-section, .creatures-intro,
+.contact-main, .about-introduction, .about-feature, .about-stats, .explore-intro, section.destinations-section {
+  background: rgba(7, 23, 37, 0.62) !important;
+}
+
+.creature-collection, .purpose-section { background: rgba(9, 29, 45, 0.7) !important; }
+
+.aquavista-footer { background: rgba(6, 21, 34, 0.82) !important; }
+
+.hero {
+  background-image: linear-gradient(90deg, rgba(3, 17, 32, 0.8), rgba(3, 17, 32, 0.45) 35%, transparent 70%) !important;
+}
+
+/* 9. Scroll animations */
+.sa-head { opacity: 0; filter: blur(10px); translate: 0 40px;
+  transition: opacity .8s ease, filter .8s ease, translate .8s cubic-bezier(.2,.7,.2,1); }
+.sa-head.sa-in { opacity: 1; filter: none; translate: 0 0; }
